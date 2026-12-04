@@ -579,7 +579,7 @@ align-items:flex-start;
 <div class="brand-lockup">
 </div>
 
-<h1>Petronas Channel Finance Calculator for Mahindra &amp; Mahindra Customers</h1>
+<h1>Petronas Channel Finance Calculator- Mahindra &amp; Mahindra Customers</h1>
 
 <p>
 Improve liquidity, reduce working capital pressure, and grow your business with structured Channel Financing support.
@@ -615,11 +615,6 @@ Designed for Mahindra &amp; Mahindra customers.
 <h2>1.5%</h2>
 </div>
 
-<div class="hero-kpi">
-<small>Bank Collateral</small>
-<h2>Nil</h2>
-</div>
-
 </div>
 
 </div>
@@ -644,13 +639,6 @@ PETRONAS Credit vs SBI Channel Finance vs Kotak Channel Finance
 <td class="petronas-col">30 Days</td>
 <td class="cf-cell">90 Days</td>
 <td class="kotak-cell">90 Days</td>
-</tr>
-
-<tr>
-<td>Collateral Requirement</td>
-<td class="petronas-text">Nil</td>
-<td class="sbi-text">Nil</td>
-<td class="kotak-text">Nil</td>
 </tr>
 
 <tr>
@@ -1477,15 +1465,28 @@ const meta=chart.getDatasetMeta(datasetIndex);
 meta.data.forEach((element,index)=>{
 const value=dataset.data[index];
 const position=element.tooltipPosition();
+const isBenefitTrend = chart.canvas.id === 'benefitChart';
 
-const y=Math.max(
-chartArea.top + 14,
-position.y - 8
+// Separate the two benefit-series labels so they remain readable
+// when the SBI and Kotak values are close to one another.
+const xOffset = isBenefitTrend
+? (datasetIndex === 0 ? -10 : 10)
+: 0;
+const yOffset = isBenefitTrend
+? (datasetIndex === 0 ? -9 : 17)
+: -8;
+
+const y=Math.min(
+chartArea.bottom - 3,
+Math.max(chartArea.top + 14, position.y + yOffset)
 );
 
+ctx.textAlign = isBenefitTrend
+? (datasetIndex === 0 ? 'right' : 'left')
+: 'center';
 ctx.fillText(
 formatCompactINR(value),
-position.x,
+position.x + xOffset,
 y
 );
 });
