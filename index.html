@@ -706,7 +706,7 @@ PETRONAS Credit vs SBI Channel Finance vs Kotak Channel Finance
 
 <div class="input-group">
 <label>External Borrowing Interest Rate p.a. (%)</label>
-<input type="number" id="externalInterestRate" value="12" min="0" step="0.01">
+<input type="number" id="externalInterestRate" value="10" min="0" step="0.01">
 </div>
 
 <div class="input-group">
@@ -1027,7 +1027,7 @@ Working Capital Required
 </div>
 
 <div class="benefit">
-<h3>No Collateral</h3>
+<h3>No / Marginal Collaterals (Based on Bank's Assessment Rating)</h3>
 <p>Reduce financial burden and unlock easier financing access.</p>
 </div>
 
@@ -1300,11 +1300,11 @@ const validValue = Number.isFinite(value) ? value : 0;
 const amount = Math.abs(validValue);
 
 if(amount >= 10000000){
-return `₹${(validValue / 10000000).toFixed(2)} Cr`;
+return `₹${(validValue / 10000000).toFixed(0)} Cr`;
 }
 
 if(amount >= 100000){
-return `₹${(validValue / 100000).toFixed(2)} L`;
+return `₹${(validValue / 100000).toFixed(0)} L`;
 }
 
 return formatINR(validValue);
@@ -1472,13 +1472,14 @@ const isBenefitTrend = chart.canvas.id === 'benefitChart';
 const xOffset = isBenefitTrend
 ? (datasetIndex === 0 ? -10 : 10)
 : 0;
+const isTurnoverChart = chart.canvas.id === 'wcChart';
 const yOffset = isBenefitTrend
 ? (datasetIndex === 0 ? -9 : 17)
-: -8;
+: (isTurnoverChart ? (datasetIndex === 0 ? -8 : -24) : -8);
 
 const y=Math.min(
 chartArea.bottom - 3,
-Math.max(chartArea.top + 14, position.y + yOffset)
+Math.max(14, position.y + yOffset)
 );
 
 ctx.textAlign = isBenefitTrend
@@ -1851,7 +1852,7 @@ maintainAspectRatio:false,
 
 layout:{
 padding:{
-top:26,
+top:38,
 right:18,
 bottom:8,
 left:8
@@ -1930,7 +1931,7 @@ maintainAspectRatio:false,
 
 layout:{
 padding:{
-top:26,
+top:38,
 right:18,
 bottom:8,
 left:8
