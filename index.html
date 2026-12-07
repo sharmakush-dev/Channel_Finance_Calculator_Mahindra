@@ -29,7 +29,7 @@ margin:auto;
 }
 
 .hero{
-background:linear-gradient(135deg,#00A19C,#006D77);
+background:linear-gradient(135deg,#00B1A9,#007F79);
 color:white;
 padding:34px;
 border-radius:22px;
@@ -92,7 +92,7 @@ font-size:14px;
 
 .primary-btn{
 background:white;
-color:#006D77;
+color:#007F79;
 }
 
 .secondary-btn{
@@ -168,35 +168,35 @@ border-bottom:1px solid #e5e7eb;
 }
 
 .head-normal{
-background:#B7F1E2;
-color:#00756F;
+background:#D5F5F2;
+color:#008F89;
 }
 
 .head-cf{
-background:#00756F;
+background:#763F98;
 color:white;
 }
 
 .head-kotak{
-background:#ED1C24;
+background:#20419A;
 color:white;
 }
 
 .petronas-col,
 .petronas-text{
-color:#52AFA8;
+color:#00B1A9;
 font-weight:600;
 }
 
 .cf-cell,
 .sbi-text{
-color:#00756F;
+color:#763F98;
 font-weight:700;
 }
 
 .kotak-cell,
 .kotak-text{
-color:#ED1C24;
+color:#20419A;
 font-weight:700;
 }
 
@@ -225,10 +225,10 @@ font-size:14px;
 
 .input-group input[readonly]{
 background:#EEF4F4;
-color:#006D77;
+color:#007F79;
 font-weight:700;
 cursor:not-allowed;
-border-color:#B7DDD9;
+border-color:#B7EAE7;
 }
 
 .comparison{
@@ -244,17 +244,32 @@ padding:18px;
 }
 
 .current{
-background:#F9FAFB;
-border:1px solid #E5E7EB;
+background:linear-gradient(135deg,#E7F8F6,#D5F5F2);
+border:1px solid #00B1A9;
+color:#007F79;
+}
+
+.current h3,
+.current .metric strong,
+.current .highlight{
+color:#008F89;
+}
+
+.current .metric label{
+color:#007F79;
+}
+
+.current .highlight{
+background:#D5F5F2;
 }
 
 .cf{
-background:linear-gradient(135deg,#00A19C,#006D77);
+background:linear-gradient(135deg,#763F98,#54266F);
 color:white;
 }
 
 .kotak{
-background:linear-gradient(135deg,#ED1C24,#FF7A00);
+background:linear-gradient(135deg,#20419A,#172F70);
 color:white;
 }
 
@@ -337,7 +352,7 @@ margin-bottom:8px;
 .kpi-mini h2{
 font-size:24px;
 font-weight:800;
-color:#00756F;
+color:#763F98;
 }
 
 .kpi-split{
@@ -363,23 +378,23 @@ border-radius:20px;
 }
 
 .tag-sbi{
-background:#B7F1E2;
-color:#00756F;
+background:#E8DDF0;
+color:#763F98;
 }
 
 .tag-kotak{
-background:#FCD7D3;
-color:#ED1C24;
+background:#DCE4F5;
+color:#20419A;
 }
 
 .kpi-value-sbi{
-color:#00756F;
+color:#763F98;
 font-size:22px;
 font-weight:800;
 }
 
 .kpi-value-kotak{
-color:#ED1C24;
+color:#20419A;
 font-size:22px;
 font-weight:800;
 }
@@ -390,14 +405,14 @@ border-collapse:collapse;
 }
 
 .summary-table th{
-background:linear-gradient(135deg,#00A19C,#006D77);
+background:linear-gradient(135deg,#763F98,#54266F);
 color:white;
 padding:11px;
 font-size:13px;
 }
 
 .summary-table th.kotak-head{
-background:linear-gradient(135deg,#ED1C24,#FF7A00);
+background:linear-gradient(135deg,#20419A,#172F70);
 }
 
 .summary-table td{
@@ -475,7 +490,7 @@ border-radius:16px;
 width:40px;
 height:40px;
 border-radius:50%;
-background:#006D77;
+background:#007F79;
 color:white;
 display:flex;
 align-items:center;
@@ -485,7 +500,7 @@ margin-bottom:12px;
 }
 
 .cta{
-background:linear-gradient(135deg,#00A19C,#006D77);
+background:linear-gradient(135deg,#00B1A9,#007F79);
 padding:30px;
 border-radius:18px;
 color:white;
@@ -520,13 +535,13 @@ border-bottom:none;
 }
 
 .method-row h4{
-color:#00756F;
+color:#763F98;
 margin-bottom:6px;
 font-size:15px;
 }
 
 .method-row h4.kotak-title{
-color:#ED1C24;
+color:#20419A;
 }
 
 .method-row p{
@@ -536,7 +551,7 @@ line-height:1.6;
 }
 
 .method-toggle{
-background:#00756F;
+background:#763F98;
 color:white;
 border:none;
 padding:12px 18px;
@@ -650,7 +665,7 @@ PETRONAS Credit vs SBI Channel Finance vs Kotak Channel Finance
 
 <tr>
 <td>Cash Discount</td>
-<td class="petronas-col">0.00%</td>
+<td class="petronas-col">Nil</td>
 <td class="cf-cell">1.50%</td>
 <td class="kotak-cell">1.50%</td>
 </tr>
@@ -755,7 +770,7 @@ PETRONAS Credit vs SBI Channel Finance vs Kotak Channel Finance
 
 <div class="metric">
 <label>Cash Discount</label>
-<strong>0%</strong>
+<strong>Nil</strong>
 </div>
 
 <div class="metric">
@@ -1826,22 +1841,22 @@ datasets:[
 {
 label:'SBI Annual Net Benefit',
 data:sbiBenefitData,
-borderColor:'#00756F',
+borderColor:'#763F98',
 backgroundColor:'rgba(0,117,111,0.15)',
 fill:true,
 borderWidth:3,
 tension:0.3,
-pointBackgroundColor:'#00756F'
+pointBackgroundColor:'#763F98'
 },
 {
 label:'Kotak Annual Net Benefit',
 data:kotakBenefitData,
-borderColor:'#ED1C24',
+borderColor:'#20419A',
 backgroundColor:'rgba(237,28,36,0.12)',
 fill:true,
 borderWidth:3,
 tension:0.3,
-pointBackgroundColor:'#ED1C24'
+pointBackgroundColor:'#20419A'
 }
 ]
 },
@@ -1913,13 +1928,13 @@ datasets:[
 {
 label:'SBI Annual Turnover',
 data:sbiTurnoverData,
-backgroundColor:'#00756F',
+backgroundColor:'#763F98',
 borderRadius:10
 },
 {
 label:'Kotak Annual Turnover',
 data:kotakTurnoverData,
-backgroundColor:'#ED1C24',
+backgroundColor:'#20419A',
 borderRadius:10
 }
 ]
